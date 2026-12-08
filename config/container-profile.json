@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "poc-01a-worker",
+  "networkMode": "none",
+  "ipcMode": "none",
+  "cgroupNamespace": "private",
+  "user": { "uid": 65534, "gid": 65534 },
+  "readOnlyRoot": true,
+  "noNewPrivileges": true,
+  "droppedCapabilities": ["ALL"],
+  "resources": {
+    "pids": 12,
+    "memoryBytes": 67108864,
+    "swapBytes": 0,
+    "cpuNano": 500000000,
+    "logBytes": 32768
+  },
+  "workspace": {
+    "input": { "destination": "/input", "readOnly": true, "recursive": false },
+    "scratch": { "destination": "/work", "type": "tmpfs", "bytes": 1048576, "executable": true }
+  },
+  "execution": {
+    "deadlineScope": "container",
+    "probeContainerLifetimeSeconds": 45,
+    "testDeadlineSeconds": 1,
+    "maxProbeExportBytes": 128
+  }
+}
